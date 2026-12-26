@@ -21,6 +21,10 @@ public class User {
     @Column(nullable = false, length = 20)
     private Role role;
 
+    private Integer capacity;
+    private Double lat;   // used for restaurants
+    private Double lng;
+
     protected User() {}
 
     public User(String email, String password, Role role) {
@@ -32,4 +36,9 @@ public class User {
     public Long getId() { return id; }
     public String getPassword() { return password; }
     public Role getRole() { return role; }
+
+    public int getCapacity() { return capacity == null ? 2 : capacity; }
+    public Double getLat() { return lat; }
+    public Double getLng() { return lng; }
+
 }
