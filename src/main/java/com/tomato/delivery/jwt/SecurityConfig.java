@@ -48,7 +48,8 @@ public class SecurityConfig {
 
         http.csrf(c -> c.disable())
                 .authorizeHttpRequests(a -> a
-                        .requestMatchers("/api/auth/**", "/hello", "/error").permitAll()
+                        .requestMatchers("/api/auth/**", "/api/payments/webhook", "/hello", "/error",
+                                "/docs", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
                         .anyRequest().authenticated())
                 .oauth2ResourceServer(o -> o
                         .jwt(j -> j.jwtAuthenticationConverter(converter))
